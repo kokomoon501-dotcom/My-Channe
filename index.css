@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #F2EFE9;
+    --bg-surface: #FFFFFF;
+    --bg-soft: #EAE4DA;
+    --bg-rail: #A5937C;
+    --bg-rail-ink: #FAF6F0;
+    --bg-rail-muted: rgba(250, 246, 240, 0.78);
+    --border-warm: #E2DACD;
+    --ink-primary: #332419;
+    --ink-secondary: #756556;
+    --accent-cocoa: #7E6650;
+    --accent-cocoa-hover: #67523F;
+    --accent-sage: #C4CCB4;
+    --shadow-card: 0 2px 12px rgba(51, 36, 25, 0.045), 0 1px 3px rgba(51, 36, 25, 0.03);
+    --shadow-elevated: 0 10px 30px rgba(51, 36, 25, 0.08), 0 2px 8px rgba(51, 36, 25, 0.04);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Cairo', sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-quote {
+    font-family: 'Lora', 'Cairo', Georgia, serif;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent-cocoa);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature curved cutout active tab from dashboard rail */
+.rail-tab-active {
+  position: relative;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  border-start-start-radius: 9999px;
+  border-end-start-radius: 9999px;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+@media (min-width: 1024px) {
+  .rail-tab-active::before,
+  .rail-tab-active::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 0;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  .rail-tab-active::before {
+    top: -18px;
+    border-end-end-radius: 18px;
+    box-shadow: 6px 6px 0 6px var(--bg-canvas);
+  }
+
+  .rail-tab-active::after {
+    bottom: -18px;
+    border-start-end-radius: 18px;
+    box-shadow: 6px -6px 0 6px var(--bg-canvas);
+  }
+
+  [dir='rtl'] .rail-tab-active::before {
+    box-shadow: -6px 6px 0 6px var(--bg-canvas);
+  }
+
+  [dir='rtl'] .rail-tab-active::after {
+    box-shadow: -6px -6px 0 6px var(--bg-canvas);
+  }
+}
+
+/* Smooth warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-warm);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cocoa);
+}
